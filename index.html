@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จับสลากของขวัญ</title>
+<meta name="description" content="ลงทะเบียนและหมุนวงล้อจับสลากของขวัญ">
+<meta name="theme-color" content="#161a23">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" id="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #161a23; color: #eef1f7; font-family: 'Sarabun', 'Noto Sans Thai', sans-serif; }
+  #app { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  .fallback { padding: 24px; text-align: center; }
+  .fallback a { color: #f5c451; font-size: 1.1rem; }
+</style>
+<script>
+  // หน้าห่อ: ส่งค่าหลัง ? ทั้งหมด (เช่น ?e=xxxx หรือ ?admin=1) ต่อไปให้เว็บแอป Apps Script
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbyxQH8s21MHosKnhw0yQfu_IJ_2jvQuWYjaw9csEnn7Um5g9vpfRL9shN3rzr6OVrE_kw/exec';
+  var APP_SRC = APP_URL + (location.search || '');
+  if (/[?&]admin(=|&|$)/.test(location.search)) {
+    document.title = 'หลังบ้านจับสลาก';
+    document.getElementById('manifest').href = 'manifest-admin.webmanifest';
+  }
+</script>
+</head>
+<body>
+<iframe id="app" title="จับสลากของขวัญ" allow="clipboard-read; clipboard-write; autoplay"></iframe>
+<noscript>
+  <div class="fallback"><a href="https://script.google.com/macros/s/AKfycbyxQH8s21MHosKnhw0yQfu_IJ_2jvQuWYjaw9csEnn7Um5g9vpfRL9shN3rzr6OVrE_kw/exec">เปิดหน้าจับสลาก</a></div>
+</noscript>
+<script>
+  var frame = document.getElementById('app');
+  if (/[?&]admin(=|&|$)/.test(location.search)) frame.title = 'หลังบ้านจับสลาก';
+  frame.src = APP_SRC;
+</script>
+</body>
+</html>
